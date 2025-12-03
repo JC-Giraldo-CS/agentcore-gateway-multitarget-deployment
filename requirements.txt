@@ -1,0 +1,32 @@
+# AWS AgentCore Gateway Multi-Target Deployment
+# Python 3.9+
+
+# AWS SDK
+boto3>=1.40.0
+botocore>=1.40.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+moto>=4.2.0  # Mock AWS services for testing
+
+# HTTP and API
+requests>=2.31.0
+httpx>=0.24.0
+
+# OpenAPI/Swagger
+pyyaml>=6.0
+jsonschema>=4.19.0
+openapi-spec-validator>=0.6.0
+
+# Utilities
+python-dotenv>=1.0.0
+click>=8.1.0  # CLI framework
+
+# Logging and monitoring
+structlog>=23.1.0
+python-json-logger>=2.0.0
+
+# Security
+cryptography>=41.0.0
