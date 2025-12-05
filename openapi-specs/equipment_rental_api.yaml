@@ -1,0 +1,33 @@
+openapi: 3.0.0
+info:
+  title: Equipment Rental API Filtered
+  version: 1.0.0
+  description: Manages heavy machinery inventory (Read Only).
+
+servers:
+  - url: https://ad0enr7ya5.execute-api.us-east-1.amazonaws.com/dev
+
+paths:
+  /equipment:
+    get:
+      operationId: check_equipment_availability
+      description: Checks if a specific piece of equipment is available for rent.
+      parameters:
+        - name: equipment_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The equipment ID to check.
+      responses:
+        '200':
+          description: Availability confirmed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  available:
+                    type: boolean
+                  daily_rate:
+                    type: number

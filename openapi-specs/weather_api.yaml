@@ -1,0 +1,35 @@
+openapi: 3.0.0
+info:
+  title: Weather Service API
+  version: 1.0.0
+  description: Public weather forecast service.
+
+servers:
+  - url: https://api.weather.gov
+
+paths:
+  /forecast:
+    get:
+      operationId: get_weather_forecast_7day
+      description: Retrieves the 7-day weather forecast for a specific location.
+      parameters:
+        - name: location
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The city and state to get weather for (e.g., "Seattle, WA").
+      responses:
+        '200':
+          description: Successful forecast
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  temperature:
+                    type: integer
+                  unit:
+                    type: string
+                  forecast_summary:
+                    type: string

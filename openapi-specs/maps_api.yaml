@@ -1,0 +1,32 @@
+openapi: 3.0.0
+info:
+  title: Google Maps Distance Matrix
+  version: 1.0.0
+  description: Calculates travel distance and time.
+
+servers:
+  - url: https://maps.googleapis.com/maps/api/distancematrix
+
+paths:
+  /json:
+    get:
+      operationId: calculate_distance_matrix
+      description: Calculates distance and travel time between origins and destinations.
+      parameters:
+        - name: origins
+          in: query
+          required: true
+          schema: {type: string}
+          description: Starting point (e.g., "Seattle, WA").
+        - name: destinations
+          in: query
+          required: true
+          schema: {type: string}
+          description: Target location.
+      responses:
+        '200':
+          description: Distance calculation
+          content:
+            application/json:
+              schema:
+                type: object

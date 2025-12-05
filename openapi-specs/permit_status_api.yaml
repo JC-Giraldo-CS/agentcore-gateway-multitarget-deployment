@@ -1,0 +1,31 @@
+openapi: 3.0.0
+info:
+  title: Permit Status API
+  version: 1.0.0
+  description: Checks the status of construction permits.
+
+servers:
+  - url: https://ad0enr7ya5.execute-api.us-east-1.amazonaws.com/dev
+
+paths:
+  /permits:
+    get:
+      operationId: check_permit_status
+      description: Verifies if a specific permit ID is approved or pending.
+      parameters:
+        - name: permit_id
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The permit identifier (e.g., "PERMIT-2025-99").
+      responses:
+        '200':
+          description: Status retrieved
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string}
+                  expiration: {type: string}

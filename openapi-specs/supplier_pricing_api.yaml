@@ -1,0 +1,42 @@
+openapi: 3.0.0
+info:
+  title: Supplier Pricing API
+  version: 1.0.0
+  description: API to check material prices from approved vendors.
+
+servers:
+  - url: https://ad0enr7ya5.execute-api.us-east-1.amazonaws.com/dev
+    description: Mock Lab Environment
+
+paths:
+  /pricing:
+    get:
+      operationId: get_material_price
+      description: Retrieves current pricing for construction materials given an item name.
+      security:
+        - ApiKeyAuth: []
+      parameters:
+        - name: item
+          in: query
+          required: true
+          schema:
+            type: string
+          description: The name of the material (e.g., "Industrial Pavers").
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  item: {type: string}
+                  price: {type: number}
+                  currency: {type: string}
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
