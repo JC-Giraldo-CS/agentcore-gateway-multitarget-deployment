@@ -1,0 +1,52 @@
+[
+  {
+    "query": "money",
+    "expected_tool_id": "get_project_financials",
+    "difficulty": "insane"
+  },
+  {
+    "query": "fix teh lek",
+    "expected_tool_id": "create_incident_report",
+    "difficulty": "typo_king"
+  },
+  {
+    "query": "crt invce",
+    "expected_tool_id": "create_invoice",
+    "difficulty": "abbreviation"
+  },
+  {
+    "query": "send it",
+    "expected_tool_id": "send_client_email",
+    "difficulty": "context_missing"
+  },
+  {
+    "query": "crew gone",
+    "expected_tool_id": "get_crew_gps_location",
+    "difficulty": "slang"
+  },
+  {
+    "query": "don't start job",
+    "expected_tool_id": "update_job_status",
+    "difficulty": "negative_logic"
+  },
+  {
+    "query": "who did that",
+    "expected_tool_id": "get_daily_log",
+    "difficulty": "ambiguous"
+  },
+  {
+    "query": "expensive",
+    "expected_tool_id": "get_project_financials",
+    "difficulty": "abstract"
+  },
+  {
+    "query": "where stuff",
+    "expected_tool_id": "get_equipment_location",
+    "difficulty": "extreme_slang"
+  },
+  {
+    "query": "add guy",
+    "expected_tool_id": "create_lead",
+    "difficulty": "vague"
+  }
+]

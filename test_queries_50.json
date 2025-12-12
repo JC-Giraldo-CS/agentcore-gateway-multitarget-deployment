@@ -1,0 +1,227 @@
+[
+  {
+    "query": "Can you create an invoice for Project X?",
+    "expected_tool_id": "create_invoice",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Where is the crew currently working?",
+    "expected_tool_id": "get_crew_availability",
+    "difficulty": "easy"
+  },
+  {
+    "query": "We have a safety issue that needs to be addressed.",
+    "expected_tool_id": "list_safety_inspections",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to update the details of a piece of equipment in our inventory.",
+    "expected_tool_id": "update_equipment_details",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Can you generate a PDF version of the estimate for Project Y?",
+    "expected_tool_id": "generate_estimate_pdf",
+    "difficulty": "medium"
+  },
+  {
+    "query": "How can I create a new client contract?",
+    "expected_tool_id": "create_client_contract",
+    "difficulty": "easy"
+  },
+  {
+    "query": "I need to review the GPS location history for a specific piece of equipment.",
+    "expected_tool_id": "get_equipment_gps_history",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you update the invoice for Project Z?",
+    "expected_tool_id": "update_invoice",
+    "difficulty": "easy"
+  },
+  {
+    "query": "What is the current status of the proposal for the ABC Company?",
+    "expected_tool_id": "get_proposal_status",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to create a new material requisition for the construction site.",
+    "expected_tool_id": "create_material_requisition",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you provide a report on the crew's overtime hours?",
+    "expected_tool_id": "get_crew_overtime_report",
+    "difficulty": "medium"
+  },
+  {
+    "query": "How can I update the change order for the XYZ project?",
+    "expected_tool_id": "update_change_order",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to review the financial details for the ABC project.",
+    "expected_tool_id": "get_project_financials",
+    "difficulty": "hard"
+  },
+  {
+    "query": "Can you tell me the skill profile of the construction crew?",
+    "expected_tool_id": "get_crew_skill_profile",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to reserve a piece of equipment for an upcoming job.",
+    "expected_tool_id": "reserve_equipment",
+    "difficulty": "easy"
+  },
+  {
+    "query": "How can I log a new maintenance event for a piece of equipment?",
+    "expected_tool_id": "log_equipment_maintenance",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Can you create a new job schedule for the construction crews?",
+    "expected_tool_id": "create_job_schedule",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to update the GPS geofence for a specific piece of equipment.",
+    "expected_tool_id": "update_equipment_gps_geofence",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you provide a report on the utilization of our equipment and assets?",
+    "expected_tool_id": "get_equipment_utilization_report",
+    "difficulty": "medium"
+  },
+  {
+    "query": "How can I create a new estimate for a construction project?",
+    "expected_tool_id": "create_estimate",
+    "difficulty": "easy"
+  },
+  {
+    "query": "I need to cancel a previously made equipment reservation.",
+    "expected_tool_id": "cancel_equipment_reservation",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Can you retrieve a specific daily log for the construction site?",
+    "expected_tool_id": "get_daily_log",
+    "difficulty": "medium"
+  },
+  {
+    "query": "How can I create a new client meeting in the CRM?",
+    "expected_tool_id": "create_client_meeting",
+    "difficulty": "easy"
+  },
+  {
+    "query": "I need to update a client's profile information in the CRM.",
+    "expected_tool_id": "update_client_profile",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Can you provide a list of all incident reports for the project?",
+    "expected_tool_id": "list_incident_reports",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to create a new lead in the CRM system.",
+    "expected_tool_id": "create_lead",
+    "difficulty": "easy"
+  },
+  {
+    "query": "How can I update an existing proposal in the CRM?",
+    "expected_tool_id": "update_proposal",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you retrieve a specific safety inspection report?",
+    "expected_tool_id": "get_safety_inspection",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to create a new client note in the CRM.",
+    "expected_tool_id": "create_client_note",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Can you fetch a list of daily logs for a specific project?",
+    "expected_tool_id": "list_daily_logs",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to add a new piece of equipment to our inventory.",
+    "expected_tool_id": "add_new_equipment",
+    "difficulty": "easy"
+  },
+  {
+    "query": "How can I remove a piece of equipment from our inventory?",
+    "expected_tool_id": "remove_equipment",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Can you retrieve the GPS alerts for a specific piece of equipment?",
+    "expected_tool_id": "get_equipment_gps_alerts",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to set a new GPS geofence for a piece of equipment.",
+    "expected_tool_id": "set_equipment_gps_geofence",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you create a new client task in the CRM?",
+    "expected_tool_id": "create_client_task",
+    "difficulty": "easy"
+  },
+  {
+    "query": "How can I retrieve the rental history for a specific piece of equipment?",
+    "expected_tool_id": "get_equipment_rental_history",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to update the location of a piece of equipment in our warehouse.",
+    "expected_tool_id": "update_equipment_location",
+    "difficulty": "easy"
+  },
+  {
+    "query": "Can you provide a list of all past and upcoming meetings with a client?",
+    "expected_tool_id": "get_client_meetings",
+    "difficulty": "medium"
+  },
+  {
+    "query": "How can I create a new professional proposal for a client?",
+    "expected_tool_id": "create_proposal",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you retrieve the current GPS location of a specific piece of equipment?",
+    "expected_tool_id": "get_equipment_gps_location",
+    "difficulty": "medium"
+  },
+  {
+    "query": "I need to review the time off requests for the construction crews.",
+    "expected_tool_id": "get_crew_time_off_requests",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you log a new rental event for a piece of equipment?",
+    "expected_tool_id": "log_equipment_rental",
+    "difficulty": "easy"
+  },
+  {
+    "query": "How can I retrieve a specific estimate by its ID?",
+    "expected_tool_id": "get_estimate_by_id",
+    "difficulty": "medium"
+  },
+  {
+    "query": "Can you update an existing lead in the CRM system?",
+    "expected_tool_id": "update_lead",
+    "difficulty": "easy"
+  },
+  {
+    "query": "I need to review the details of a specific incident report.",
+    "expected_tool_id": "get_incident_report",
+    "difficulty": "medium"
+  }
+]

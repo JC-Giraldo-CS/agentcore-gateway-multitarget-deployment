@@ -1,0 +1,362 @@
+[
+  {
+    "query": "Yo, I need to log what we did today on the site. Can you help me with that?",
+    "expected_tool_id": "create_daily_log"
+  },
+  {
+    "query": "Hey, I need to check the details of that one log from last week. Can you pull it up for me?",
+    "expected_tool_id": "get_daily_log"
+  },
+  {
+    "query": "Gotta see the whole list of logs for this project. Can you hook me up with that?",
+    "expected_tool_id": "list_daily_logs"
+  },
+  {
+    "query": "Yo, there was a big issue on site today. I need to report it ASAP, can you set me up?",
+    "expected_tool_id": "create_incident_report"
+  },
+  {
+    "query": "Alright, I need the details on that crazy incident from last week. Can you find that for me?",
+    "expected_tool_id": "get_incident_report"
+  },
+  {
+    "query": "Yo, the boss wants to see all the incident reports for this place. Can you pull that together?",
+    "expected_tool_id": "list_incident_reports"
+  },
+  {
+    "query": "Gotta do a safety check on site. Can you help me get that set up and recorded?",
+    "expected_tool_id": "create_safety_inspection"
+  },
+  {
+    "query": "Hey, I need to look back at that one safety report from a while back. Can you dig that up?",
+    "expected_tool_id": "get_safety_inspection"
+  },
+  {
+    "query": "Yo, the boss wants to see all the safety checks we've done. Can you get me that list?",
+    "expected_tool_id": "list_safety_inspections"
+  },
+  {
+    "query": "Gotta keep tabs on where my crew is at. Can you hook me up with their GPS location?",
+    "expected_tool_id": "get_crew_gps"
+  },
+  {
+    "query": "Alright, I need to see where my guys have been all week. Can you get me that history?",
+    "expected_tool_id": "list_crew_gps_history"
+  },
+  {
+    "query": "Yo, I need to log the time I put in today. Can you set me up with that?",
+    "expected_tool_id": "create_time_entry"
+  },
+  {
+    "query": "Hey, I need to check the details of that time entry from last week. Can you pull that up?",
+    "expected_tool_id": "get_time_entry"
+  },
+  {
+    "query": "Gotta see all the time entries for this project. Can you get me that list?",
+    "expected_tool_id": "list_time_entries"
+  },
+  {
+    "query": "Yo, I need to log the use of that big machine we've been running. Can you set that up?",
+    "expected_tool_id": "create_equipment_log"
+  },
+  {
+    "query": "Alright, I need to see the details on that equipment log from a while back. Can you find that?",
+    "expected_tool_id": "get_equipment_log"
+  },
+  {
+    "query": "Hey, the boss wants to see all the equipment logs for this job. Can you pull that together?",
+    "expected_tool_id": "list_equipment_logs"
+  },
+  {
+    "query": "Yo, I need to order some more supplies for the site. Can you help me get that request in?",
+    "expected_tool_id": "create_material_requisition"
+  },
+  {
+    "query": "Alright, I need to check the status of that material order from last week. Can you find that for me?",
+    "expected_tool_id": "get_material_requisition"
+  },
+  {
+    "query": "Hey, the boss wants to see all the material orders for this project. Can you put that together?",
+    "expected_tool_id": "list_material_requisitions"
+  },
+  {
+    "query": "Yo, I need to make a new bill for one of my construction jobs. Can this tool help me with that?",
+    "expected_tool_id": "create_invoice"
+  },
+  {
+    "query": "Aw man, I gotta change something on this invoice I already made. Can I use this tool to fix it up?",
+    "expected_tool_id": "update_invoice"
+  },
+  {
+    "query": "Yo, I need to look up the details on a specific invoice. Got a tool that can pull that for me?",
+    "expected_tool_id": "get_invoice_by_id"
+  },
+  {
+    "query": "Alright, I need to see all the invoices for this one construction job. Got a way to get that info?",
+    "expected_tool_id": "get_invoices_by_project"
+  },
+  {
+    "query": "Yo, I gotta put together a new estimate for a client. This tool can help me with that, right?",
+    "expected_tool_id": "create_estimate"
+  },
+  {
+    "query": "Shoot, I need to update an estimate I already made. Is there a way to change the numbers on that?",
+    "expected_tool_id": "update_estimate"
+  },
+  {
+    "query": "Yo, I need to pull up the details on a specific estimate. Got a tool that can show me that info?",
+    "expected_tool_id": "get_estimate_by_id"
+  },
+  {
+    "query": "Alright, I need to see all the estimates for this one construction job. Can I get that list?",
+    "expected_tool_id": "get_estimates_by_project"
+  },
+  {
+    "query": "Aw man, the client wants to change something on this job. I need a way to document that change.",
+    "expected_tool_id": "create_change_order"
+  },
+  {
+    "query": "Shoot, I gotta update that change order I made. Can I use this tool to fix it up?",
+    "expected_tool_id": "update_change_order"
+  },
+  {
+    "query": "Yo, I need to look up the details on a specific change order. Got a way to pull that info?",
+    "expected_tool_id": "get_change_order_by_id"
+  },
+  {
+    "query": "Alright, I need to see all the change orders for this one construction job. Can you get me that list?",
+    "expected_tool_id": "get_change_orders_by_project"
+  },
+  {
+    "query": "Yo, I need a full financial rundown on this construction project. Can I get that info?",
+    "expected_tool_id": "get_project_financials"
+  },
+  {
+    "query": "Alright, I gotta send this invoice to the client. Can I get a PDF version of it to share?",
+    "expected_tool_id": "generate_invoice_pdf"
+  },
+  {
+    "query": "Shoot, I need to give the client a copy of this estimate. Can I download it as a PDF?",
+    "expected_tool_id": "generate_estimate_pdf"
+  },
+  {
+    "query": "Yo, I need to send this change order to the project team. Can I get a PDF of it?",
+    "expected_tool_id": "generate_change_order_pdf"
+  },
+  {
+    "query": "Alright, I need to see all the invoices for this one customer. Can you pull that info for me?",
+    "expected_tool_id": "get_customer_invoices"
+  },
+  {
+    "query": "Yo, I need to look at all the estimates we've done for this customer. Can I get that list?",
+    "expected_tool_id": "get_customer_estimates"
+  },
+  {
+    "query": "Shoot, I gotta see all the change orders for this customer's projects. Can you show me that?",
+    "expected_tool_id": "get_customer_change_orders"
+  },
+  {
+    "query": "Alright, I need to know the payment status on this construction job. Can I get an update on that?",
+    "expected_tool_id": "get_project_payment_status"
+  },
+  {
+    "query": "Hey, can you help me set up a new job plan for the crew? I need to make sure everyone's got their tasks and deadlines all figured out, y'know? Gotta keep things running smoothly on site.",
+    "expected_tool_id": "create_job_schedule"
+  },
+  {
+    "query": "Yo, I need to change up this job schedule we've got. Gotta tweak some of the deadlines and shift some of the work around. Can you help me get that all sorted out?",
+    "expected_tool_id": "update_job_schedule"
+  },
+  {
+    "query": "Alright, I need to know what my crew's got going on. Need to see who's available and when so I can get 'em on the right jobs. Can you give me the lowdown on that?",
+    "expected_tool_id": "get_crew_availability"
+  },
+  {
+    "query": "Aight, listen up. I've got this new job coming up and I need to make sure I've got the right crew for it. Can you hook me up with a way to assign the right people to the task?",
+    "expected_tool_id": "assign_crew_to_job"
+  },
+  {
+    "query": "Hey, these guys are spending way too much time driving around. Can you work some magic and figure out the best routes for 'em to take? Gotta cut down on the travel time and fuel costs, you feel me?",
+    "expected_tool_id": "optimize_crew_routes"
+  },
+  {
+    "query": "Yo, I need to keep tabs on where my crew's at. Can you set me up with a way to track their location and see what they're up to on the job site?",
+    "expected_tool_id": "get_crew_gps_location"
+  },
+  {
+    "query": "Alright, I've got this routine maintenance gig that comes up every few months. Can you help me set up a recurring schedule for that so I don't have to worry about it?",
+    "expected_tool_id": "create_recurring_schedule"
+  },
+  {
+    "query": "Hey, I need my crew to update their availability. Can you hook me up with a way for them to let me know when they're free and when they're not?",
+    "expected_tool_id": "update_crew_availability"
+  },
+  {
+    "query": "Uh-oh, I'm seeing some clashes in the schedule here. Can you give me a heads-up on any conflicts or overlaps so I can sort that out?",
+    "expected_tool_id": "get_schedule_conflicts"
+  },
+  {
+    "query": "Alright, I need to set up some shifts for the crew. Gotta make sure they're working the right hours and taking their breaks, you know the deal.",
+    "expected_tool_id": "create_crew_shift"
+  },
+  {
+    "query": "Yo, dawg, I need to set up a new customer lead, you know? Gotta get all their info, company details, and where they came from. Wanna make sure it's all connected to that marketing automation stuff, ya feel me?",
+    "expected_tool_id": "create_lead"
+  },
+  {
+    "query": "Alright, I gotta update this customer lead, bro. Need to change their contact info, where they're at in the sales process, and what the next steps are. Gotta keep everything synced up in the CRM, ya dig?",
+    "expected_tool_id": "update_lead"
+  },
+  {
+    "query": "Yo, I need to see the full rundown on this customer lead's activity, man. Like, all the emails, calls, meetings, and other stuff they've been up to. Gotta get a clear picture of the sales process and who's got the best shot, you know?",
+    "expected_tool_id": "get_lead_activity"
+  },
+  {
+    "query": "Alright, time to put together a sick proposal for this client. Gotta make it look real professional, but also make sure it's tailored to their needs. Gonna use all the info from the CRM to make it happen, you feel me?",
+    "expected_tool_id": "create_proposal"
+  },
+  {
+    "query": "Yo, I need to update this proposal we sent over to the client. Gotta make some changes to the scope, pricing, and all that other stuff. Wanna make sure we've got a clear record of everything and the latest version is good to go.",
+    "expected_tool_id": "update_proposal"
+  },
+  {
+    "query": "Alright, let me check the status on this proposal we sent out. I need to know if the client has seen it, accepted it, or if we need to follow up. Gotta stay on top of the sales pipeline, you know?",
+    "expected_tool_id": "get_proposal_status"
+  },
+  {
+    "query": "Yo, I gotta send this client an email, but I want to make sure it's personalized and on-brand, you feel me? Wanna track if they open it and set up a reminder to follow up, too.",
+    "expected_tool_id": "send_client_email"
+  },
+  {
+    "query": "Alright, let me get the full rundown on all the communication we've had with this client. Emails, calls, meetings, the whole nine yards. Gotta make sure we're providing top-notch service and staying on the same page.",
+    "expected_tool_id": "get_client_communications"
+  },
+  {
+    "query": "Yo, I need to add some important notes to this client's profile. Stuff about past interactions, next steps, and all that other good stuff. Gotta make sure the whole team has access to the details, you know?",
+    "expected_tool_id": "create_client_note"
+  },
+  {
+    "query": "Alright, let me pull up the full lowdown on this client. All their contact info, past projects, open opportunities, the whole deal. Gotta get the big picture to find more ways to work together, you feel me?",
+    "expected_tool_id": "get_client_profile"
+  },
+  {
+    "query": "Yo, I need to update this client's profile information. Gotta change their contact details, industry, company size, and all that other stuff. Wanna make sure the CRM has the latest and greatest, you know?",
+    "expected_tool_id": "update_client_profile"
+  },
+  {
+    "query": "Alright, let me see what kind of projects this client has been working on. Past, present, the whole nine yards. Gotta know the full scope of our relationship to find new ways to get in on the action, you feel me?",
+    "expected_tool_id": "get_client_projects"
+  },
+  {
+    "query": "Yo, I need to create a new task for this client. Maybe a follow-up call, proposal revision, or contract negotiation. Gotta make sure it's tracked and the whole team is on the same page, you know?",
+    "expected_tool_id": "create_client_task"
+  },
+  {
+    "query": "Alright, let me check on all the open and completed tasks we've got going on for this client. Gotta see what's been done, what's coming up, and make sure we're staying on top of it all, you feel me?",
+    "expected_tool_id": "get_client_tasks"
+  },
+  {
+    "query": "Yo, I need to set up a meeting with this client. Gotta invite the right people, attach an agenda, and take some notes. Wanna make sure we've got a full record of the interaction in the CRM, you know?",
+    "expected_tool_id": "create_client_meeting"
+  },
+  {
+    "query": "Alright, let me see the rundown on all the meetings we've had with this client. Past and upcoming, with all the details, attendees, and action items. Gotta make sure we're staying on top of our game, you feel me?",
+    "expected_tool_id": "get_client_meetings"
+  },
+  {
+    "query": "Yo, I need to put together a contract for this client. Gotta upload the documents, track the signatures, and keep an eye on the expiration dates. Wanna make sure everything's locked down in the CRM, you know?",
+    "expected_tool_id": "create_client_contract"
+  },
+  {
+    "query": "Alright, let me check on all the contracts we've got going on with this client. Active, expired, the whole nine yards. Gotta know what's up so we can stay on top of renewals and all that other good stuff, you feel me?",
+    "expected_tool_id": "get_client_contracts"
+  },
+  {
+    "query": "Yo, I need to create a change order for this client's project. Gotta document any scope changes, pricing adjustments, and make sure we've got all the approvals in order. Wanna keep the CRM updated with the latest, you know?",
+    "expected_tool_id": "create_client_change_order"
+  },
+  {
+    "query": "Alright, let me see the rundown on all the change orders we've had for this client's projects. Gotta know what's been modified, the pricing changes, and the approval status. Wanna make sure we're staying on top of it all, you feel me?",
+    "expected_tool_id": "get_client_change_orders"
+  },
+  {
+    "query": "Yo, need to see what kits an' stuff we got stashed in the warehouses, ya know? All the details on 'em, like the names, models, serial numbers, when we bought 'em, and where they're at now.",
+    "expected_tool_id": "get_equipment_inventory"
+  },
+  {
+    "query": "Gotta add a new piece of gear to the stash. Need to put down all the deets - name, model, serial number, when we bought it, how much it cost, and where we're keeping it.",
+    "expected_tool_id": "add_new_equipment"
+  },
+  {
+    "query": "Yo, need to change some info on one of the tools we got. Gotta update where it's at, when we got it, or maybe the price we paid.",
+    "expected_tool_id": "update_equipment_details"
+  },
+  {
+    "query": "Time to get rid of one of these tools, man. Need to delete it from the inventory, like if we sold it or it's just done for.",
+    "expected_tool_id": "remove_equipment"
+  },
+  {
+    "query": "Yo, where's that one tool at? Need the warehouse, shelf, and bin it's sitting in.",
+    "expected_tool_id": "get_equipment_location"
+  },
+  {
+    "query": "Gotta move one of the tools to a new spot in the warehouse. Need to change where it's at, like a different shelf or bin.",
+    "expected_tool_id": "update_equipment_location"
+  },
+  {
+    "query": "Yo, need to see the service history on one of these tools. All the dates we worked on it, what we did, and how much it cost.",
+    "expected_tool_id": "get_equipment_maintenance_history"
+  },
+  {
+    "query": "Gotta log some new service we just did on one of the tools. Need to put down the date, what we fixed, how many hours it took, and the total cost.",
+    "expected_tool_id": "log_equipment_maintenance"
+  },
+  {
+    "query": "Yo, need a report on how much we're using all these tools. Like, total hours, downtime, and how much they're actually getting used.",
+    "expected_tool_id": "get_equipment_utilization_report"
+  },
+  {
+    "query": "Where's that one tool at right now? Need the GPS coordinates so we can track where it's at.",
+    "expected_tool_id": "get_equipment_gps_location"
+  },
+  {
+    "query": "Gotta update the GPS location on one of the tools. It got moved to a new job site or warehouse or something.",
+    "expected_tool_id": "update_equipment_gps_location"
+  },
+  {
+    "query": "Yo, need to see where this tool's been. Need the full GPS history so we can see where it's been going.",
+    "expected_tool_id": "get_equipment_gps_history"
+  },
+  {
+    "query": "Gotta set up a virtual fence around one of the tools. Need to define the boundaries so we get alerts if it leaves the area.",
+    "expected_tool_id": "set_equipment_gps_geofence"
+  },
+  {
+    "query": "Time to change the virtual fence we got set up for one of the tools. Need to adjust the boundaries or something.",
+    "expected_tool_id": "update_equipment_gps_geofence"
+  },
+  {
+    "query": "Yo, need to see all the alerts we got for one of the tools. Like if it went outside the fence or ended up somewhere it shouldn't be.",
+    "expected_tool_id": "get_equipment_gps_alerts"
+  },
+  {
+    "query": "Is that one tool available right now? Need to know if it's being used, getting serviced, or ready to go on a new job.",
+    "expected_tool_id": "get_equipment_availability"
+  },
+  {
+    "query": "Gotta reserve one of the tools for a future job. Make sure it's set aside and not used for anything else in the meantime.",
+    "expected_tool_id": "reserve_equipment"
+  },
+  {
+    "query": "Yo, need to cancel the reservation we had on one of the tools. It's not needed for that job anymore.",
+    "expected_tool_id": "cancel_equipment_reservation"
+  },
+  {
+    "query": "Need to see the rental history on one of these tools. All the times we rented it out, the jobs it was used for, and how much it cost.",
+    "expected_tool_id": "get_equipment_rental_history"
+  },
+  {
+    "query": "Gotta log a new rental on one of the tools. Need to put down when we rented it, what job it's for, and the total rental cost.",
+    "expected_tool_id": "log_equipment_rental"
+  }
+]

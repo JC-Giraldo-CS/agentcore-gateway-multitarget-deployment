@@ -1,3 +1,7 @@
 boto3 
 pyyaml
 requests
+python-dotenv
+faiss-cpu 
+numpy 
+scikit-learn

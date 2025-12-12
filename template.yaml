@@ -1,0 +1,329 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  AgentCore Gateway - Lab 2 (Complete)
+  Stories 1, 2, 3 & 4 (Resilience/Caching)
+
+Globals:
+  Function:
+    Timeout: 10
+    MemorySize: 128
+    Runtime: python3.9
+
+Resources:
+  # ============================================================
+  # STORY 1: IDENTITY (COGNITO)
+  # ============================================================
+  AgentUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "agent-core-pool-${AWS::StackName}"
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+
+  AgentUserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Sub "agent-auth-${AWS::AccountId}" 
+      UserPoolId: !Ref AgentUserPool
+
+  AgentResourceServer:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Properties:
+      Identifier: "tools"
+      Name: "Agent Tools Scopes"
+      UserPoolId: !Ref AgentUserPool
+      Scopes:
+        - ScopeName: "invoke"
+          ScopeDescription: "General Access"
+        - ScopeName: "cost_calculator"
+          ScopeDescription: "Access to Cost Calculator"
+        - ScopeName: "invoice_generator"
+          ScopeDescription: "Access to Invoice Generator"
+        - ScopeName: "schedule_optimizer"
+          ScopeDescription: "Access to Scheduler"
+
+  AgentAppClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: "agent-script-client"
+      UserPoolId: !Ref AgentUserPool
+      GenerateSecret: true
+      AllowedOAuthFlows: ['client_credentials']
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthScopes:
+        - "tools/invoke"
+        - "tools/cost_calculator"
+        - "tools/invoice_generator"
+        - "tools/schedule_optimizer"
+    DependsOn: AgentResourceServer
+
+  AgentClientCredentials:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: !Sub "/agent-core/${AWS::StackName}/client-credentials"
+      Description: "OAuth credentials"
+      SecretString: !Sub '{"ClientId":"${AgentAppClient}","ClientSecret":"${AgentAppClient.ClientSecret}","TokenUrl":"https://agent-auth-${AWS::AccountId}.auth.${AWS::Region}.amazoncognito.com/oauth2/token"}'
+
+  # ============================================================
+  # STORY 4: RESILIENCE (CACHE LAYER) - [NUEVO]
+  # ============================================================
+  ResponseCacheTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "agent_response_cache_${AWS::StackName}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: cache_key
+          AttributeType: S
+      KeySchema:
+        - AttributeName: cache_key
+          KeyType: HASH
+      # CONFIGURACIÓN TTL (Auto-Borrado)
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+
+  # ============================================================
+  # STORY 2: COST CALCULATOR (UPDATED FOR CACHE)
+  # ============================================================
+  MaterialsPricingTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "materials_pricing_${AWS::StackName}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: material_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: material_id
+          KeyType: HASH
+
+  CostCalculatorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: stateless/
+      Handler: src.use_cases.cost_calculator.lambda_handler
+      Environment:
+        Variables:
+          PRICING_TABLE_NAME: !Ref MaterialsPricingTable
+          # Conectamos el Caché a la Lambda
+          CACHE_TABLE_NAME: !Ref ResponseCacheTable
+      Policies:
+        # Permiso 1: Leer Precios (Negocio)
+        - DynamoDBReadPolicy:
+            TableName: !Ref MaterialsPricingTable
+        # Permiso 2: Leer/Escribir Caché (Resiliencia)
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ResponseCacheTable
+
+  # ============================================================
+  # STORY 3: MICROSERVICES (UNCHANGED)
+  # ============================================================
+  InvoicesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "invoices_${AWS::StackName}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: invoice_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: invoice_id
+          KeyType: HASH
+
+  InvoiceGeneratorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: stateless/src/use_cases/
+      Handler: invoice_generator.lambda_handler
+      Environment:
+        Variables:
+          INVOICES_TABLE_NAME: !Ref InvoicesTable
+      Policies:
+        - DynamoDBWritePolicy:
+            TableName: !Ref InvoicesTable
+
+  CrewTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "crew_availability_${AWS::StackName}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: crew_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: crew_id
+          KeyType: HASH
+
+  EquipmentTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "equipment_availability_${AWS::StackName}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: equipment_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: equipment_id
+          KeyType: HASH
+
+  ScheduleOptimizerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: stateless/src/use_cases/
+      Handler: schedule_optimizer.lambda_handler
+      Environment:
+        Variables:
+          CREW_TABLE_NAME: !Ref CrewTable
+          EQUIPMENT_TABLE_NAME: !Ref EquipmentTable
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref CrewTable
+        - DynamoDBReadPolicy:
+            TableName: !Ref EquipmentTable
+
+  # ============================================================
+  # API GATEWAY ROUTING
+  # ============================================================
+  AgentApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: v1
+      Auth:
+        DefaultAuthorizer: CognitoAuthorizer
+        Authorizers:
+          CognitoAuthorizer:
+            UserPoolArn: !GetAtt AgentUserPool.Arn
+            AuthType: COGNITO_USER_POOLS
+            AuthorizationScopes: ["tools/invoke"]
+      DefinitionBody:
+        openapi: '3.0.1'
+        info:
+          title: !Ref AWS::StackName
+          version: '1.0'
+        paths:
+          /health:
+            get:
+              security:
+                - CognitoAuthorizer: ["tools/invoke"]
+              x-amazon-apigateway-integration:
+                uri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${HealthCheckFunction.Arn}/invocations"
+                httpMethod: POST
+                type: aws_proxy
+          /cost-calculator:
+            post:
+              security:
+                - CognitoAuthorizer: ["tools/cost_calculator"]
+              x-amazon-apigateway-integration:
+                uri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${CostCalculatorFunction.Arn}/invocations"
+                httpMethod: POST
+                type: aws_proxy
+          /invoice:
+            post:
+              security:
+                - CognitoAuthorizer: ["tools/invoice_generator"]
+              x-amazon-apigateway-integration:
+                uri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${InvoiceGeneratorFunction.Arn}/invocations"
+                httpMethod: POST
+                type: aws_proxy
+          /schedule:
+            post:
+              security:
+                - CognitoAuthorizer: ["tools/schedule_optimizer"]
+              x-amazon-apigateway-integration:
+                uri: !Sub "arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ScheduleOptimizerFunction.Arn}/invocations"
+                httpMethod: POST
+                type: aws_proxy
+
+  # Permissions (Boilerplate)
+  CostCalculatorPermiso:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref CostCalculatorFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${AgentApi}/*/*/*"
+  
+  InvoiceGeneratorPermiso:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref InvoiceGeneratorFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${AgentApi}/*/*/*"
+
+  ScheduleOptimizerPermiso:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref ScheduleOptimizerFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${AgentApi}/*/*/*"
+
+  HealthCheckFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      InlineCode: |
+        import json
+        def lambda_handler(event, context): return {"statusCode": 200, "body": json.dumps({"status": "ok"})}
+      Handler: index.lambda_handler
+
+  HealthCheckPermiso:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref HealthCheckFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${AgentApi}/*/*/*"
+  
+  ZevbitMockFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: stateless/src/
+      Handler: zevbit_mock_handler.lambda_handler
+      Runtime: python3.9
+      Description: "Mock backend for Zevbit tools (Incidents & Logs)"
+      MemorySize: 128
+      Timeout: 3
+
+  AgentBridgeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: stateless/src/
+      Handler: agent_bridge.lambda_handler
+      Runtime: python3.9
+      Description: "Central router for Bedrock Agent"
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        Variables:
+          COST_FUNC_NAME: !Ref CostCalculatorFunction
+          INVOICE_FUNC_NAME: !Ref InvoiceGeneratorFunction
+          SCHEDULE_FUNC_NAME: !Ref ScheduleOptimizerFunction
+          ZEVBIT_FUNC_NAME: !Ref ZevbitMockFunction
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Ref CostCalculatorFunction
+        - LambdaInvokePolicy:
+            FunctionName: !Ref InvoiceGeneratorFunction
+        - LambdaInvokePolicy:
+            FunctionName: !Ref ScheduleOptimizerFunction
+        - LambdaInvokePolicy:
+            FunctionName: !Ref ZevbitMockFunction
+
+  AgentBridgePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref AgentBridgeFunction
+      Principal: bedrock.amazonaws.com
+
+Outputs:
+  ApiEndpoint:
+    Value: !Sub "https://${AgentApi}.execute-api.${AWS::Region}.amazonaws.com/v1"
+  PricingTableName:
+    Value: !Ref MaterialsPricingTable
+  CacheTableName:
+    Description: "Tabla de Caché"
+    Value: !Ref ResponseCacheTable

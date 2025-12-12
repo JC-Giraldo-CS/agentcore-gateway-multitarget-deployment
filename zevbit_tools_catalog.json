@@ -1,0 +1,2461 @@
+[
+  {
+    "name": "create_daily_log",
+    "description": "Allows field workers to create and submit daily logs, capturing critical information such as work performed, materials used, equipment utilized, and any notable events or observations. This data is crucial for project tracking, progress reporting, and ensuring compliance with regulatory requirements.",
+    "parameters": {
+      "project_id": "integer",
+      "date": "date",
+      "work_performed": "string",
+      "materials_used": "string",
+      "equipment_used": "string",
+      "notes": "string"
+    },
+    "tags": [
+      "daily-log",
+      "field-operations",
+      "project-management"
+    ],
+    "tool_id": "create_daily_log",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_daily_log",
+    "description": "Retrieves a specific daily log by its unique identifier, allowing project managers and other stakeholders to review the details of a particular day's activities on a construction site. This data can be used for progress tracking, client reporting, and identifying areas for improvement.",
+    "parameters": {
+      "daily_log_id": "integer"
+    },
+    "tags": [
+      "daily-log",
+      "field-operations",
+      "project-management"
+    ],
+    "tool_id": "get_daily_log",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "list_daily_logs",
+    "description": "Fetches a list of daily logs for a given project, enabling project managers and other authorized users to view the overall progress and activities on a construction site over a specified time period. This API can be used to generate comprehensive reports and identify trends or patterns in the field operations.",
+    "parameters": {
+      "project_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "daily-log",
+      "field-operations",
+      "project-management"
+    ],
+    "tool_id": "list_daily_logs",
+    "category": "field",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_incident_report",
+    "description": "Allows field workers to report accidents, injuries, broken pipes, damage to infrastructure, and other onsite issues requiring immediate fix or repair.",
+    "parameters": {
+      "project_id": "integer",
+      "date": "date",
+      "incident_type": "string",
+      "description": "string",
+      "injuries": "boolean",
+      "property_damage": "boolean"
+    },
+    "tags": [
+      "incident-report",
+      "safety",
+      "field-operations"
+    ],
+    "tool_id": "create_incident_report",
+    "category": "field",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_incident_report",
+    "description": "Retrieves a specific incident report by its unique identifier, enabling safety managers and other stakeholders to review the details of a particular incident and take appropriate actions. This data can be used for root cause analysis, worker training, and compliance reporting.",
+    "parameters": {
+      "incident_report_id": "integer"
+    },
+    "tags": [
+      "incident-report",
+      "safety",
+      "field-operations"
+    ],
+    "tool_id": "get_incident_report",
+    "category": "field",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "list_incident_reports",
+    "description": "Fetches a list of incident reports for a given project or organization, allowing safety managers and other authorized users to monitor the overall safety performance, identify trends, and implement preventive measures to reduce the risk of future incidents.",
+    "parameters": {
+      "project_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "incident-report",
+      "safety",
+      "field-operations"
+    ],
+    "tool_id": "list_incident_reports",
+    "category": "field",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_safety_inspection",
+    "description": "Enables field supervisors and safety officers to conduct and record safety inspections on construction sites, capturing observations, identified hazards, and any corrective actions taken. This data is critical for maintaining a safe work environment, complying with regulations, and continuously improving safety practices.",
+    "parameters": {
+      "project_id": "integer",
+      "date": "date",
+      "inspector_name": "string",
+      "observations": "string",
+      "hazards_identified": "string",
+      "corrective_actions": "string"
+    },
+    "tags": [
+      "safety-inspection",
+      "safety",
+      "field-operations"
+    ],
+    "tool_id": "create_safety_inspection",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_safety_inspection",
+    "description": "Retrieves a specific safety inspection report by its unique identifier, allowing safety managers and other stakeholders to review the details of a particular inspection and track the implementation of corrective actions. This data can be used for compliance reporting, risk management, and continuous improvement of safety protocols.",
+    "parameters": {
+      "safety_inspection_id": "integer"
+    },
+    "tags": [
+      "safety-inspection",
+      "safety",
+      "field-operations"
+    ],
+    "tool_id": "get_safety_inspection",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "list_safety_inspections",
+    "description": "Fetches a list of safety inspection reports for a given project or organization, enabling safety managers and other authorized users to monitor the overall safety performance, identify recurring issues, and ensure that corrective actions are being implemented effectively.",
+    "parameters": {
+      "project_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "safety-inspection",
+      "safety",
+      "field-operations"
+    ],
+    "tool_id": "list_safety_inspections",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_gps",
+    "description": "Retrieves the real-time GPS location data for a specific crew or team of field workers, allowing project managers and dispatchers to track the movement and progress of crews on construction sites. This information can be used for job site monitoring, resource allocation, and improving overall field operations efficiency.",
+    "parameters": {
+      "crew_id": "integer"
+    },
+    "tags": [
+      "crew-tracking",
+      "field-operations",
+      "gps"
+    ],
+    "tool_id": "get_crew_gps",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "list_crew_gps_history",
+    "description": "Fetches the historical GPS location data for a specific crew or team of field workers over a given time period, enabling project managers and other stakeholders to analyze the movement patterns, productivity, and efficiency of field operations. This data can be used for project planning, resource optimization, and identifying areas for improvement.",
+    "parameters": {
+      "crew_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "crew-tracking",
+      "field-operations",
+      "gps"
+    ],
+    "tool_id": "list_crew_gps_history",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_time_entry",
+    "description": "Allows field workers to record their daily time entries, including the start and end times, the tasks performed, and the associated project or job. This data is crucial for accurate payroll processing, job costing, and project management, ensuring that field operations are properly tracked and billed.",
+    "parameters": {
+      "worker_id": "integer",
+      "project_id": "integer",
+      "task_id": "integer",
+      "start_time": "datetime",
+      "end_time": "datetime"
+    },
+    "tags": [
+      "time-tracking",
+      "field-operations",
+      "payroll"
+    ],
+    "tool_id": "create_time_entry",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_time_entry",
+    "description": "Retrieves a specific time entry by its unique identifier, enabling project managers and payroll administrators to review the details of a particular field worker's time spent on a job or task. This data can be used for payroll processing, job costing, and performance analysis.",
+    "parameters": {
+      "time_entry_id": "integer"
+    },
+    "tags": [
+      "time-tracking",
+      "field-operations",
+      "payroll"
+    ],
+    "tool_id": "get_time_entry",
+    "category": "field",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "list_time_entries",
+    "description": "Fetches a list of time entries for a given project, worker, or time period, allowing project managers and other authorized users to monitor the overall labor utilization, identify productivity trends, and ensure accurate invoicing and payroll processing.",
+    "parameters": {
+      "project_id": "integer",
+      "worker_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "time-tracking",
+      "field-operations",
+      "payroll"
+    ],
+    "tool_id": "list_time_entries",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_equipment_log",
+    "description": "Enables field workers to record the usage and maintenance of equipment on construction sites, including the type of equipment, hours of operation, and any issues or repairs. This data is crucial for managing the lifecycle of equipment, optimizing utilization, and ensuring compliance with regulatory requirements.",
+    "parameters": {
+      "project_id": "integer",
+      "equipment_id": "integer",
+      "start_time": "datetime",
+      "end_time": "datetime",
+      "hours_used": "decimal",
+      "issues_noted": "string"
+    },
+    "tags": [
+      "equipment-management",
+      "field-operations",
+      "asset-tracking"
+    ],
+    "tool_id": "create_equipment_log",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_log",
+    "description": "Retrieves a specific equipment log entry by its unique identifier, allowing project managers and equipment managers to review the details of a particular piece of equipment's usage and maintenance history. This data can be used for preventive maintenance planning, equipment replacement decisions, and cost analysis.",
+    "parameters": {
+      "equipment_log_id": "integer"
+    },
+    "tags": [
+      "equipment-management",
+      "field-operations",
+      "asset-tracking"
+    ],
+    "tool_id": "get_equipment_log",
+    "category": "field",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "list_equipment_logs",
+    "description": "Fetches a list of equipment log entries for a given project, equipment, or time period, enabling project managers and equipment managers to monitor the overall utilization, maintenance, and performance of construction equipment. This data can be used for fleet management, cost optimization, and compliance reporting.",
+    "parameters": {
+      "project_id": "integer",
+      "equipment_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "equipment-management",
+      "field-operations",
+      "asset-tracking"
+    ],
+    "tool_id": "list_equipment_logs",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_material_requisition",
+    "description": "Allows field workers to submit material requisitions for the items and quantities needed to complete their work on a construction site. This data is critical for inventory management, procurement planning, and ensuring that the right materials are available when and where they are needed, minimizing project delays and cost overruns.",
+    "parameters": {
+      "project_id": "integer",
+      "requisition_date": "date",
+      "material_id": "integer",
+      "quantity": "decimal",
+      "unit": "string"
+    },
+    "tags": [
+      "material-management",
+      "field-operations",
+      "procurement"
+    ],
+    "tool_id": "create_material_requisition",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_material_requisition",
+    "description": "Retrieves a specific material requisition by its unique identifier, enabling project managers, procurement teams, and inventory managers to review the details of a particular request and track the status of material deliveries. This data can be used for supply chain optimization, cost control, and project progress monitoring.",
+    "parameters": {
+      "material_requisition_id": "integer"
+    },
+    "tags": [
+      "material-management",
+      "field-operations",
+      "procurement"
+    ],
+    "tool_id": "get_material_requisition",
+    "category": "field",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "list_material_requisitions",
+    "description": "Fetches a list of material requisitions for a given project or time period, allowing project managers, procurement teams, and inventory managers to monitor the overall material requirements, identify trends, and ensure that the right materials are available to support field operations and keep projects on schedule.",
+    "parameters": {
+      "project_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "material-management",
+      "field-operations",
+      "procurement"
+    ],
+    "tool_id": "list_material_requisitions",
+    "category": "field",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_invoice",
+    "description": "Allows the creation of new invoices for construction projects, including line items, payment terms, and customer details. Streamlines the invoicing process, ensuring accurate and timely billing for services rendered.",
+    "parameters": {
+      "project_id": "string",
+      "customer_id": "string",
+      "line_items": "array",
+      "due_date": "date",
+      "payment_terms": "string"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "financials"
+    ],
+    "tool_id": "create_invoice",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_invoice",
+    "description": "Enables the modification of existing invoices, allowing users to make changes to line items, payment terms, and other relevant details. Ensures invoices remain up-to-date and accurately reflect the current state of a construction project.",
+    "parameters": {
+      "invoice_id": "string",
+      "line_items": "array",
+      "due_date": "date",
+      "payment_terms": "string"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "financials"
+    ],
+    "tool_id": "update_invoice",
+    "category": "financials",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_invoice_by_id",
+    "description": "Retrieves a specific invoice by its unique identifier, providing access to all associated details such as line items, payment status, and customer information. Enables users to quickly reference and review invoices for construction projects.",
+    "parameters": {
+      "invoice_id": "string"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "financials"
+    ],
+    "tool_id": "get_invoice_by_id",
+    "category": "financials",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_invoices_by_project",
+    "description": "Fetches all invoices associated with a specific construction project, allowing users to view the complete financial history and status of a project. Facilitates project-level reporting and analysis.",
+    "parameters": {
+      "project_id": "string"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "financials"
+    ],
+    "tool_id": "get_invoices_by_project",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_estimate",
+    "description": "Enables the creation of new estimates for construction projects, including line items, labor and material costs, and project timelines. Helps project managers and clients align on the scope and budget of a project before work begins.",
+    "parameters": {
+      "project_id": "string",
+      "customer_id": "string",
+      "line_items": "array",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "estimating",
+      "budgeting",
+      "financials"
+    ],
+    "tool_id": "create_estimate",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_estimate",
+    "description": "Allows users to modify existing estimates, updating line items, costs, and timelines as project requirements change. Ensures estimates remain accurate and aligned with the evolving needs of construction projects.",
+    "parameters": {
+      "estimate_id": "string",
+      "line_items": "array",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "estimating",
+      "budgeting",
+      "financials"
+    ],
+    "tool_id": "update_estimate",
+    "category": "financials",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_estimate_by_id",
+    "description": "Retrieves a specific estimate by its unique identifier, providing access to all associated details such as line items, cost breakdowns, and project timelines. Enables users to review and reference estimates for construction projects.",
+    "parameters": {
+      "estimate_id": "string"
+    },
+    "tags": [
+      "estimating",
+      "budgeting",
+      "financials"
+    ],
+    "tool_id": "get_estimate_by_id",
+    "category": "financials",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_estimates_by_project",
+    "description": "Fetches all estimates associated with a specific construction project, allowing users to view the complete budgeting and planning history for a project. Facilitates project-level financial analysis and decision-making.",
+    "parameters": {
+      "project_id": "string"
+    },
+    "tags": [
+      "estimating",
+      "budgeting",
+      "financials"
+    ],
+    "tool_id": "get_estimates_by_project",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_change_order",
+    "description": "Provides the ability to create new change orders for construction projects, capturing scope changes, cost adjustments, and timeline modifications. Ensures all project changes are documented and integrated into the overall financial plan.",
+    "parameters": {
+      "project_id": "string",
+      "description": "string",
+      "cost_impact": "number",
+      "time_impact": "number"
+    },
+    "tags": [
+      "change_orders",
+      "project_management",
+      "financials"
+    ],
+    "tool_id": "create_change_order",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_change_order",
+    "description": "Allows users to modify existing change orders, updating the description, cost impact, and time impact as needed. Ensures change orders remain accurate and aligned with the evolving needs of construction projects.",
+    "parameters": {
+      "change_order_id": "string",
+      "description": "string",
+      "cost_impact": "number",
+      "time_impact": "number"
+    },
+    "tags": [
+      "change_orders",
+      "project_management",
+      "financials"
+    ],
+    "tool_id": "update_change_order",
+    "category": "financials",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_change_order_by_id",
+    "description": "Retrieves a specific change order by its unique identifier, providing access to all associated details such as the description, cost impact, and time impact. Enables users to review and reference change orders for construction projects.",
+    "parameters": {
+      "change_order_id": "string"
+    },
+    "tags": [
+      "change_orders",
+      "project_management",
+      "financials"
+    ],
+    "tool_id": "get_change_order_by_id",
+    "category": "financials",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_change_orders_by_project",
+    "description": "Fetches all change orders associated with a specific construction project, allowing users to view the complete history of scope, cost, and timeline modifications. Facilitates project-level financial analysis and decision-making.",
+    "parameters": {
+      "project_id": "string"
+    },
+    "tags": [
+      "change_orders",
+      "project_management",
+      "financials"
+    ],
+    "tool_id": "get_change_orders_by_project",
+    "category": "financials",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_project_financials",
+    "description": "Retrieves a comprehensive financial summary for a specific construction project, including invoices, estimates, and change orders. Provides a holistic view of the project's financial performance and aids in financial reporting and decision-making.",
+    "parameters": {
+      "project_id": "string"
+    },
+    "tags": [
+      "financials",
+      "reporting",
+      "project_management"
+    ],
+    "tool_id": "get_project_financials",
+    "category": "financials",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "generate_invoice_pdf",
+    "description": "Generates a PDF version of a specific invoice, allowing users to download and share the document with customers. Ensures invoices can be easily accessed and distributed in a professional format.",
+    "parameters": {
+      "invoice_id": "string"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "pdf"
+    ],
+    "tool_id": "generate_invoice_pdf",
+    "category": "financials",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "generate_estimate_pdf",
+    "description": "Generates a PDF version of a specific estimate, enabling users to download and share the document with clients. Provides a clear and visually appealing representation of the project's scope and budget.",
+    "parameters": {
+      "estimate_id": "string"
+    },
+    "tags": [
+      "estimating",
+      "budgeting",
+      "pdf"
+    ],
+    "tool_id": "generate_estimate_pdf",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "generate_change_order_pdf",
+    "description": "Produces a PDF version of a specific change order, allowing users to download and distribute the document to project stakeholders. Ensures all project changes are documented and communicated in a standardized format.",
+    "parameters": {
+      "change_order_id": "string"
+    },
+    "tags": [
+      "change_orders",
+      "project_management",
+      "pdf"
+    ],
+    "tool_id": "generate_change_order_pdf",
+    "category": "financials",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_customer_invoices",
+    "description": "Retrieves all invoices associated with a specific customer, enabling users to view the complete billing history and outstanding balances for that client. Facilitates customer-level financial management and reporting.",
+    "parameters": {
+      "customer_id": "string"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "customers"
+    ],
+    "tool_id": "get_customer_invoices",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_customer_estimates",
+    "description": "Fetches all estimates associated with a specific customer, allowing users to review the budgeting and planning history for that client's construction projects. Aids in customer-level financial analysis and decision-making.",
+    "parameters": {
+      "customer_id": "string"
+    },
+    "tags": [
+      "estimating",
+      "budgeting",
+      "customers"
+    ],
+    "tool_id": "get_customer_estimates",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_customer_change_orders",
+    "description": "Retrieves all change orders associated with a specific customer, providing visibility into the scope, cost, and timeline modifications for that client's construction projects. Enables users to manage and track project changes at the customer level.",
+    "parameters": {
+      "customer_id": "string"
+    },
+    "tags": [
+      "change_orders",
+      "project_management",
+      "customers"
+    ],
+    "tool_id": "get_customer_change_orders",
+    "category": "financials",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_project_payment_status",
+    "description": "Provides the current payment status for a specific construction project, including outstanding invoices, paid amounts, and overall financial health. Enables project managers to monitor the financial progress of a project and take appropriate actions.",
+    "parameters": {
+      "project_id": "string"
+    },
+    "tags": [
+      "invoicing",
+      "billing",
+      "project_management"
+    ],
+    "tool_id": "get_project_payment_status",
+    "category": "financials",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_job_schedule",
+    "description": "Allows users to create and manage job schedules for construction crews. Includes features for assigning tasks, setting deadlines, and optimizing crew assignments to maximize efficiency and productivity.",
+    "parameters": {
+      "job_id": "string",
+      "start_date": "date",
+      "end_date": "date",
+      "crew_id": "string",
+      "task_list": "array"
+    },
+    "tags": [
+      "scheduling",
+      "crew-management",
+      "task-assignment"
+    ],
+    "tool_id": "create_job_schedule",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_job_schedule",
+    "description": "Enables users to update existing job schedules, including changes to task assignments, deadlines, and crew allocations. Helps construction managers adapt to changing project requirements and maintain up-to-date schedules.",
+    "parameters": {
+      "job_id": "string",
+      "updated_start_date": "date",
+      "updated_end_date": "date",
+      "updated_crew_id": "string",
+      "updated_task_list": "array"
+    },
+    "tags": [
+      "scheduling",
+      "crew-management",
+      "task-assignment"
+    ],
+    "tool_id": "update_job_schedule",
+    "category": "scheduling",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_availability",
+    "description": "Provides construction managers with real-time visibility into the availability and schedules of their crews. Helps optimize resource allocation and ensure crews are assigned to the right jobs at the right time.",
+    "parameters": {
+      "crew_id": "string",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "crew-management",
+      "scheduling",
+      "resource-allocation"
+    ],
+    "tool_id": "get_crew_availability",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "assign_crew_to_job",
+    "description": "Allows construction managers to assign specific crews to job schedules, ensuring the right skills and resources are available to complete tasks on time and within budget.",
+    "parameters": {
+      "job_id": "string",
+      "crew_id": "string",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "crew-management",
+      "scheduling",
+      "task-assignment"
+    ],
+    "tool_id": "assign_crew_to_job",
+    "category": "scheduling",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "optimize_crew_routes",
+    "description": "Leverages advanced route optimization algorithms to plan the most efficient travel routes for construction crews, reducing fuel costs, travel time, and carbon emissions. Helps construction companies improve their environmental sustainability and operational efficiency.",
+    "parameters": {
+      "job_list": "array",
+      "crew_id": "string",
+      "vehicle_capacity": "number",
+      "travel_time_matrix": "array"
+    },
+    "tags": [
+      "route-optimization",
+      "crew-management",
+      "sustainability"
+    ],
+    "tool_id": "optimize_crew_routes",
+    "category": "scheduling",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_gps_location",
+    "description": "Provides real-time GPS tracking of construction crews, allowing managers to monitor their location, progress, and productivity. Helps improve job site visibility and enable better decision-making for resource allocation and schedule adjustments.",
+    "parameters": {
+      "crew_id": "string",
+      "start_time": "datetime",
+      "end_time": "datetime"
+    },
+    "tags": [
+      "crew-management",
+      "job-site-visibility",
+      "resource-allocation"
+    ],
+    "tool_id": "get_crew_gps_location",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_recurring_schedule",
+    "description": "Enables users to set up recurring job schedules for routine maintenance, inspections, or other regular construction activities. Helps streamline the scheduling process and ensure consistent service delivery.",
+    "parameters": {
+      "job_id": "string",
+      "start_date": "date",
+      "end_date": "date",
+      "recurrence_pattern": "string",
+      "crew_id": "string",
+      "task_list": "array"
+    },
+    "tags": [
+      "scheduling",
+      "recurring-tasks",
+      "job-management"
+    ],
+    "tool_id": "create_recurring_schedule",
+    "category": "scheduling",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_crew_availability",
+    "description": "Allows construction crews to update their availability directly, ensuring the most accurate and up-to-date information is available for scheduling and resource allocation. Helps improve communication and collaboration between crews and managers.",
+    "parameters": {
+      "crew_id": "string",
+      "available_start_date": "date",
+      "available_end_date": "date",
+      "unavailable_reason": "string"
+    },
+    "tags": [
+      "crew-management",
+      "scheduling",
+      "communication"
+    ],
+    "tool_id": "update_crew_availability",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_schedule_conflicts",
+    "description": "Identifies and reports any conflicts or overlaps in the job schedules, such as crews being assigned to multiple jobs at the same time or tasks exceeding available time slots. Helps construction managers proactively address scheduling issues and maintain efficient operations.",
+    "parameters": {
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "scheduling",
+      "conflict-resolution",
+      "job-management"
+    ],
+    "tool_id": "get_schedule_conflicts",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_crew_shift",
+    "description": "Allows construction managers to define and manage crew shifts, including start and end times, break periods, and other work-related details. Helps ensure crews are properly compensated and that labor costs are accurately tracked.",
+    "parameters": {
+      "crew_id": "string",
+      "start_time": "time",
+      "end_time": "time",
+      "break_duration": "number",
+      "overtime_rate": "number"
+    },
+    "tags": [
+      "crew-management",
+      "labor-tracking",
+      "payroll"
+    ],
+    "tool_id": "create_crew_shift",
+    "category": "scheduling",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_productivity_report",
+    "description": "Generates detailed reports on the productivity and performance of construction crews, including metrics such as task completion rates, job site efficiency, and resource utilization. Helps construction managers identify areas for improvement and make data-driven decisions.",
+    "parameters": {
+      "crew_id": "string",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "crew-management",
+      "reporting",
+      "data-analysis"
+    ],
+    "tool_id": "get_crew_productivity_report",
+    "category": "scheduling",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "assign_job_priority",
+    "description": "Allows construction managers to prioritize jobs based on factors such as deadlines, client importance, and resource availability. Helps ensure that the most critical tasks are completed on time and that resources are allocated efficiently.",
+    "parameters": {
+      "job_id": "string",
+      "priority_level": "number"
+    },
+    "tags": [
+      "job-management",
+      "resource-allocation",
+      "priority-setting"
+    ],
+    "tool_id": "assign_job_priority",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_job_status",
+    "description": "Enables construction crews and managers to update the status of jobs in real-time, providing visibility into the progress of ongoing projects. Helps identify potential delays or issues early and take corrective action as needed.",
+    "parameters": {
+      "job_id": "string",
+      "status": "string",
+      "progress_percentage": "number"
+    },
+    "tags": [
+      "job-management",
+      "job-site-visibility",
+      "progress-tracking"
+    ],
+    "tool_id": "update_job_status",
+    "category": "scheduling",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_skill_profile",
+    "description": "Provides a comprehensive overview of the skills and expertise of construction crews, allowing managers to match the right teams to the appropriate jobs. Helps improve project outcomes and ensure the efficient use of resources.",
+    "parameters": {
+      "crew_id": "string"
+    },
+    "tags": [
+      "crew-management",
+      "resource-allocation",
+      "skills-management"
+    ],
+    "tool_id": "get_crew_skill_profile",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_job_template",
+    "description": "Enables construction managers to create and save job templates, which can be used to quickly set up new projects with pre-defined tasks, schedules, and crew assignments. Helps streamline the scheduling process and ensure consistency across multiple projects.",
+    "parameters": {
+      "template_name": "string",
+      "job_tasks": "array",
+      "crew_assignments": "array",
+      "estimated_duration": "number"
+    },
+    "tags": [
+      "scheduling",
+      "job-management",
+      "template-creation"
+    ],
+    "tool_id": "create_job_template",
+    "category": "scheduling",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_time_off_requests",
+    "description": "Allows construction crews to submit and track time off requests, such as vacations or personal days. Helps construction managers plan ahead and ensure adequate staffing for upcoming jobs.",
+    "parameters": {
+      "crew_id": "string",
+      "start_date": "date",
+      "end_date": "date",
+      "request_status": "string"
+    },
+    "tags": [
+      "crew-management",
+      "time-off-requests",
+      "staffing-planning"
+    ],
+    "tool_id": "get_crew_time_off_requests",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_emergency_schedule",
+    "description": "Provides a fast and efficient way for construction managers to create emergency schedules in response to unexpected events, such as weather-related delays or equipment failures. Helps minimize the impact on ongoing projects and ensure timely completion.",
+    "parameters": {
+      "job_id": "string",
+      "emergency_start_date": "date",
+      "emergency_end_date": "date",
+      "crew_reassignment": "array"
+    },
+    "tags": [
+      "scheduling",
+      "emergency-response",
+      "job-site-resilience"
+    ],
+    "tool_id": "create_emergency_schedule",
+    "category": "scheduling",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_overtime_report",
+    "description": "Generates detailed reports on crew overtime, including total hours worked, overtime rates, and associated costs. Helps construction managers monitor labor expenses and make informed decisions about staffing and resource allocation.",
+    "parameters": {
+      "crew_id": "string",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "crew-management",
+      "labor-tracking",
+      "reporting"
+    ],
+    "tool_id": "get_crew_overtime_report",
+    "category": "scheduling",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_job_timeline",
+    "description": "Allows construction managers to update job timelines, including start and end dates, milestones, and critical path analysis. Helps ensure projects remain on track and that any changes are communicated effectively to all stakeholders.",
+    "parameters": {
+      "job_id": "string",
+      "updated_start_date": "date",
+      "updated_end_date": "date",
+      "updated_milestones": "array"
+    },
+    "tags": [
+      "scheduling",
+      "job-management",
+      "timeline-management"
+    ],
+    "tool_id": "update_job_timeline",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_crew_utilization_dashboard",
+    "description": "Provides a comprehensive dashboard that displays real-time data on crew utilization, including work hours, job assignments, and idle time. Helps construction managers identify opportunities to improve efficiency, reduce costs, and optimize resource allocation.",
+    "parameters": {
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "crew-management",
+      "resource-allocation",
+      "data-visualization"
+    ],
+    "tool_id": "get_crew_utilization_dashboard",
+    "category": "scheduling",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_job_checklist",
+    "description": "Enables construction managers to create and assign job-specific checklists, ensuring that all necessary tasks and inspections are completed on time and to the required standards. Helps improve quality control and compliance across multiple projects.",
+    "parameters": {
+      "job_id": "string",
+      "checklist_items": "array",
+      "assigned_crew": "string"
+    },
+    "tags": [
+      "job-management",
+      "quality-control",
+      "task-management"
+    ],
+    "tool_id": "create_job_checklist",
+    "category": "scheduling",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_lead",
+    "description": "Allows users to create new sales leads with detailed contact information, company details, and lead source. Integrates with marketing automation to capture web leads and streamline the sales pipeline.",
+    "parameters": {
+      "first_name": "string",
+      "last_name": "string",
+      "email": "string",
+      "phone": "string",
+      "company": "string",
+      "title": "string",
+      "lead_source": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "leads"
+    ],
+    "tool_id": "create_lead",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_lead",
+    "description": "Allows sales reps to update lead details, including contact info, opportunity stage, and next steps. Syncs with the CRM to ensure a single source of truth and provides visibility into the sales funnel.",
+    "parameters": {
+      "lead_id": "integer",
+      "first_name": "string",
+      "last_name": "string",
+      "email": "string",
+      "phone": "string",
+      "company": "string",
+      "title": "string",
+      "lead_source": "string",
+      "stage": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "leads"
+    ],
+    "tool_id": "update_lead",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_lead_activity",
+    "description": "Retrieves a detailed activity log for a given lead, including emails, calls, meetings, and other interactions. Provides sales managers visibility into the sales process and helps identify high-potential leads.",
+    "parameters": {
+      "lead_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "leads"
+    ],
+    "tool_id": "get_lead_activity",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_proposal",
+    "description": "Enables sales reps to generate professional-looking proposals based on project requirements and client needs. Integrates with the CRM to pull in lead and contact information, and allows for easy collaboration and revisions.",
+    "parameters": {
+      "lead_id": "integer",
+      "project_name": "string",
+      "project_description": "string",
+      "scope_of_work": "string",
+      "pricing": "object",
+      "terms_and_conditions": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "proposals"
+    ],
+    "tool_id": "create_proposal",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_proposal",
+    "description": "Allows sales reps to update and revise existing proposals, including changes to the scope of work, pricing, and terms. Provides a full audit trail and ensures the latest version is always available to the client.",
+    "parameters": {
+      "proposal_id": "integer",
+      "project_name": "string",
+      "project_description": "string",
+      "scope_of_work": "string",
+      "pricing": "object",
+      "terms_and_conditions": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "proposals"
+    ],
+    "tool_id": "update_proposal",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_proposal_status",
+    "description": "Retrieves the current status of a proposal, including whether it has been sent, viewed, accepted, or rejected. Provides sales managers with valuable insights into the sales pipeline and helps identify opportunities that need follow-up.",
+    "parameters": {
+      "proposal_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "proposals"
+    ],
+    "tool_id": "get_proposal_status",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "send_client_email",
+    "description": "Allows sales reps to send personalized emails to clients and leads, with the ability to attach documents, track opens and clicks, and schedule follow-up reminders. Integrates with the CRM to ensure a consistent communication history.",
+    "parameters": {
+      "recipient_email": "string",
+      "subject": "string",
+      "body": "string",
+      "attachments": "array",
+      "send_date": "date"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "communications"
+    ],
+    "tool_id": "send_client_email",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_client_communications",
+    "description": "Retrieves a comprehensive history of all communications (emails, calls, meetings) with a given client or lead. Provides sales managers and reps with valuable insights into the relationship and helps ensure consistent, high-quality customer service.",
+    "parameters": {
+      "client_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "communications"
+    ],
+    "tool_id": "get_client_communications",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_client_note",
+    "description": "Allows sales reps to create and attach detailed notes to a client or lead record, including information about past interactions, next steps, and other important details. Ensures that critical information is easily accessible and shared across the sales team.",
+    "parameters": {
+      "client_id": "integer",
+      "note_text": "string",
+      "note_type": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "communications"
+    ],
+    "tool_id": "create_client_note",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_client_profile",
+    "description": "Retrieves a comprehensive client profile, including contact information, past projects, open opportunities, and other relevant details. Provides sales reps with a 360-degree view of the client relationship and helps identify cross-sell and upsell opportunities.",
+    "parameters": {
+      "client_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "get_client_profile",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_client_profile",
+    "description": "Allows sales reps to update a client's profile information, including contact details, industry, company size, and other relevant data. Ensures the CRM maintains an accurate and up-to-date record of the client relationship.",
+    "parameters": {
+      "client_id": "integer",
+      "name": "string",
+      "email": "string",
+      "phone": "string",
+      "industry": "string",
+      "company_size": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "update_client_profile",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_client_projects",
+    "description": "Retrieves a list of all active and completed projects for a given client, including project details, status, and any associated proposals or change orders. Provides sales reps with a comprehensive view of the client's engagement and helps identify opportunities for future work.",
+    "parameters": {
+      "client_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "get_client_projects",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_client_task",
+    "description": "Allows sales reps to create and assign tasks related to a client or lead, such as follow-up calls, proposal revisions, or contract negotiations. Integrates with the CRM to ensure tasks are tracked, assigned, and completed in a timely manner.",
+    "parameters": {
+      "client_id": "integer",
+      "task_name": "string",
+      "task_description": "string",
+      "due_date": "date",
+      "assigned_to": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "create_client_task",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_client_tasks",
+    "description": "Retrieves a list of all open and completed tasks associated with a given client or lead, including task details, due dates, and assigned owners. Provides sales managers and reps with visibility into the sales team's activities and helps ensure timely follow-up.",
+    "parameters": {
+      "client_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "get_client_tasks",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_client_meeting",
+    "description": "Allows sales reps to schedule and manage client meetings, including the ability to invite attendees, attach agendas and other documents, and record meeting notes. Integrates with the CRM to ensure a complete record of client interactions.",
+    "parameters": {
+      "client_id": "integer",
+      "meeting_title": "string",
+      "meeting_date": "date",
+      "meeting_time": "time",
+      "attendees": "array",
+      "meeting_notes": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "create_client_meeting",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_client_meetings",
+    "description": "Retrieves a list of all past and upcoming meetings with a given client, including meeting details, attendees, and any associated notes or action items. Provides sales reps and managers with a comprehensive view of the client relationship and helps ensure effective follow-up.",
+    "parameters": {
+      "client_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "get_client_meetings",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_client_contract",
+    "description": "Allows sales reps to generate and manage client contracts, including the ability to upload documents, track signatures, and monitor contract expiration dates. Integrates with the CRM to ensure a centralized repository of all client agreements.",
+    "parameters": {
+      "client_id": "integer",
+      "contract_name": "string",
+      "contract_start_date": "date",
+      "contract_end_date": "date",
+      "contract_value": "number",
+      "contract_file": "file"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "create_client_contract",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_client_contracts",
+    "description": "Retrieves a list of all active and expired contracts associated with a given client, including contract details, status, and any associated change orders or amendments. Provides sales managers and reps with visibility into the client's contractual obligations and helps identify renewal opportunities.",
+    "parameters": {
+      "client_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "get_client_contracts",
+    "category": "crm",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "create_client_change_order",
+    "description": "Enables sales reps to generate and manage change orders for client projects, including the ability to document scope changes, pricing adjustments, and any associated approvals. Integrates with the CRM to ensure a complete record of project modifications.",
+    "parameters": {
+      "client_id": "integer",
+      "project_id": "integer",
+      "change_order_name": "string",
+      "change_order_description": "string",
+      "pricing_adjustment": "number",
+      "approval_status": "string"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "create_client_change_order",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_client_change_orders",
+    "description": "Retrieves a list of all change orders associated with a given client's projects, including details about the scope changes, pricing adjustments, and approval status. Provides sales reps and managers with visibility into project modifications and helps ensure accurate invoicing and client satisfaction.",
+    "parameters": {
+      "client_id": "integer"
+    },
+    "tags": [
+      "crm",
+      "sales",
+      "client-management"
+    ],
+    "tool_id": "get_client_change_orders",
+    "category": "crm",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_inventory",
+    "description": "Retrieve a comprehensive list of all equipment and assets stored in the company's warehouses, including detailed information such as item name, model, serial number, purchase date, and current location.",
+    "parameters": {
+      "warehouse_id": "integer",
+      "page": "integer",
+      "per_page": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "warehouse"
+    ],
+    "tool_id": "get_equipment_inventory",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "add_new_equipment",
+    "description": "Add a new piece of equipment or asset to the company's inventory. This includes inputting details such as item name, model, serial number, purchase date, cost, and assigned warehouse location.",
+    "parameters": {
+      "item_name": "string",
+      "model": "string",
+      "serial_number": "string",
+      "purchase_date": "date",
+      "cost": "decimal",
+      "warehouse_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "warehouse",
+      "create"
+    ],
+    "tool_id": "add_new_equipment",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_equipment_details",
+    "description": "Modify the details of an existing piece of equipment or asset in the company's inventory, such as changing the item's location, updating the purchase date, or adjusting the cost.",
+    "parameters": {
+      "equipment_id": "integer",
+      "item_name": "string",
+      "model": "string",
+      "serial_number": "string",
+      "purchase_date": "date",
+      "cost": "decimal",
+      "warehouse_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "warehouse",
+      "update"
+    ],
+    "tool_id": "update_equipment_details",
+    "category": "inventory",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "remove_equipment",
+    "description": "Delete a piece of equipment or asset from the company's inventory, such as when an item is sold, scrapped, or permanently removed from use.",
+    "parameters": {
+      "equipment_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "warehouse",
+      "delete"
+    ],
+    "tool_id": "remove_equipment",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_location",
+    "description": "Retrieve the current location of a specific piece of equipment or asset, including the warehouse, shelf, and bin where it is stored.",
+    "parameters": {
+      "equipment_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "warehouse",
+      "location"
+    ],
+    "tool_id": "get_equipment_location",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_equipment_location",
+    "description": "Change the location of a piece of equipment or asset within the company's warehouse, such as moving it to a different shelf or bin.",
+    "parameters": {
+      "equipment_id": "integer",
+      "warehouse_id": "integer",
+      "shelf": "string",
+      "bin": "string"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "warehouse",
+      "location",
+      "update"
+    ],
+    "tool_id": "update_equipment_location",
+    "category": "inventory",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_maintenance_history",
+    "description": "Retrieve the maintenance history for a specific piece of equipment or asset, including details such as the date of service, type of maintenance performed, and any associated costs.",
+    "parameters": {
+      "equipment_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "maintenance",
+      "history"
+    ],
+    "tool_id": "get_equipment_maintenance_history",
+    "category": "inventory",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "log_equipment_maintenance",
+    "description": "Record a new maintenance event for a piece of equipment or asset, including the date, type of service, parts replaced, labor hours, and total cost.",
+    "parameters": {
+      "equipment_id": "integer",
+      "maintenance_date": "date",
+      "service_type": "string",
+      "parts_replaced": "string",
+      "labor_hours": "decimal",
+      "total_cost": "decimal"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "maintenance",
+      "create"
+    ],
+    "tool_id": "log_equipment_maintenance",
+    "category": "inventory",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_utilization_report",
+    "description": "Generate a report on the utilization of equipment and assets across the company's warehouses, including metrics such as total hours used, downtime, and percentage of time in use.",
+    "parameters": {
+      "start_date": "date",
+      "end_date": "date",
+      "warehouse_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "utilization",
+      "report"
+    ],
+    "tool_id": "get_equipment_utilization_report",
+    "category": "inventory",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_gps_location",
+    "description": "Retrieve the current GPS location of a specific piece of equipment or asset, allowing for real-time tracking and monitoring of the item's whereabouts.",
+    "parameters": {
+      "equipment_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "gps",
+      "location"
+    ],
+    "tool_id": "get_equipment_gps_location",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_equipment_gps_location",
+    "description": "Update the GPS location of a piece of equipment or asset, such as when it is moved to a new job site or transferred between warehouses.",
+    "parameters": {
+      "equipment_id": "integer",
+      "latitude": "decimal",
+      "longitude": "decimal"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "gps",
+      "location",
+      "update"
+    ],
+    "tool_id": "update_equipment_gps_location",
+    "category": "inventory",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_gps_history",
+    "description": "Retrieve the GPS location history for a specific piece of equipment or asset, allowing for analysis of the item's movement and usage patterns over time.",
+    "parameters": {
+      "equipment_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "gps",
+      "history"
+    ],
+    "tool_id": "get_equipment_gps_history",
+    "category": "inventory",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "set_equipment_gps_geofence",
+    "description": "Define a virtual geographic boundary, or geofence, around a specific piece of equipment or asset, triggering alerts when the item moves outside the designated area.",
+    "parameters": {
+      "equipment_id": "integer",
+      "latitude_min": "decimal",
+      "latitude_max": "decimal",
+      "longitude_min": "decimal",
+      "longitude_max": "decimal"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "gps",
+      "geofence",
+      "create"
+    ],
+    "tool_id": "set_equipment_gps_geofence",
+    "category": "inventory",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "update_equipment_gps_geofence",
+    "description": "Modify the parameters of an existing geofence associated with a piece of equipment or asset, adjusting the virtual geographic boundary as needed.",
+    "parameters": {
+      "equipment_id": "integer",
+      "latitude_min": "decimal",
+      "latitude_max": "decimal",
+      "longitude_min": "decimal",
+      "longitude_max": "decimal"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "gps",
+      "geofence",
+      "update"
+    ],
+    "tool_id": "update_equipment_gps_geofence",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_gps_alerts",
+    "description": "Retrieve a list of all GPS-related alerts triggered for a specific piece of equipment or asset, such as when the item moves outside a defined geofence or enters an unauthorized area.",
+    "parameters": {
+      "equipment_id": "integer",
+      "start_date": "date",
+      "end_date": "date"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "gps",
+      "alerts"
+    ],
+    "tool_id": "get_equipment_gps_alerts",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_availability",
+    "description": "Check the availability of a specific piece of equipment or asset, including whether it is currently in use, scheduled for maintenance, or available for assignment to a new job or project.",
+    "parameters": {
+      "equipment_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "availability"
+    ],
+    "tool_id": "get_equipment_availability",
+    "category": "inventory",
+    "target_type": "api_gateway",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "reserve_equipment",
+    "description": "Reserve a specific piece of equipment or asset for a future job or project, ensuring the item is not assigned to other tasks during the reserved time period.",
+    "parameters": {
+      "equipment_id": "integer",
+      "start_date": "date",
+      "end_date": "date",
+      "job_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "reservation",
+      "create"
+    ],
+    "tool_id": "reserve_equipment",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "cancel_equipment_reservation",
+    "description": "Cancel a previously made reservation for a specific piece of equipment or asset, freeing it up for use on other jobs or projects.",
+    "parameters": {
+      "reservation_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "reservation",
+      "delete"
+    ],
+    "tool_id": "cancel_equipment_reservation",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "get_equipment_rental_history",
+    "description": "Retrieve the rental history for a specific piece of equipment or asset, including details such as the rental period, job assignment, and associated costs.",
+    "parameters": {
+      "equipment_id": "integer"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "rental",
+      "history"
+    ],
+    "tool_id": "get_equipment_rental_history",
+    "category": "inventory",
+    "target_type": "mcp_server",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  },
+  {
+    "name": "log_equipment_rental",
+    "description": "Record a new rental event for a piece of equipment or asset, including the rental period, job assignment, and associated costs.",
+    "parameters": {
+      "equipment_id": "integer",
+      "start_date": "date",
+      "end_date": "date",
+      "job_id": "integer",
+      "rental_cost": "decimal"
+    },
+    "tags": [
+      "inventory",
+      "equipment",
+      "rental",
+      "create"
+    ],
+    "tool_id": "log_equipment_rental",
+    "category": "inventory",
+    "target_type": "lambda_function",
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "status": "string",
+        "data": "object"
+      }
+    }
+  }
+]

@@ -1,0 +1,188 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "AgentCore Construction Gateway",
+    "version": "1.0.0",
+    "description": "API Gateway for Construction Management Tools (Zevbit & Calculators)"
+  },
+  "paths": {
+    "/cost-calculator": {
+      "post": {
+        "summary": "Calculate Material Costs",
+        "description": "Calculates the estimated cost of construction materials based on type and quantity. Use this when the user asks for pricing, budget estimates, or material costs.",
+        "operationId": "calculateCost",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "material_id": {
+                    "type": "string",
+                    "description": "The ID of the material (e.g., 'concrete_c20', 'steel_x5')."
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "description": "The amount of material required."
+                  }
+                },
+                "required": ["material_id", "quantity"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cost calculation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total_cost": { "type": "number" },
+                    "currency": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/invoice": {
+      "post": {
+        "summary": "Generate Invoice",
+        "description": "Generates a formal invoice for a project or client. Use this when the user wants to bill a client or create payment documentation.",
+        "operationId": "createInvoice",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "project_id": {
+                    "type": "string",
+                    "description": "The project identifier."
+                  },
+                  "amount": {
+                    "type": "number",
+                    "description": "The total amount to be billed."
+                  },
+                  "description": {
+                    "type": "string",
+                    "description": "Details of the services provided."
+                  }
+                },
+                "required": ["project_id", "amount"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Invoice created successfully"
+          }
+        }
+      }
+    },
+    "/schedule": {
+      "post": {
+        "summary": "Check Schedule Availability",
+        "description": "Checks availability of crews and equipment. Use this when the user asks about scheduling, dates, or resource availability.",
+        "operationId": "checkSchedule",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "The date to check (YYYY-MM-DD)."
+                  }
+                },
+                "required": ["date"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Availability status"
+          }
+        }
+      }
+    },
+    "/incidents": {
+      "post": {
+        "summary": "Report Safety Incident (Zevbit)",
+        "description": "Reports a safety incident, accident, damage, or broken infrastructure (like pipes or machinery) to the Zevbit ERP. Use this for 'broken', 'crash', 'injury', or 'damage' requests.",
+        "operationId": "createIncident",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "description": "Detailed description of what happened."
+                  },
+                  "severity": {
+                    "type": "string",
+                    "enum": ["low", "medium", "high", "critical"],
+                    "description": "The severity level of the incident."
+                  }
+                },
+                "required": ["description"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Incident reported successfully"
+          }
+        }
+      }
+    },
+    "/daily-logs": {
+      "post": {
+        "summary": "Get Daily Logs (Zevbit)",
+        "description": "Retrieves the daily work logs for a specific date. Use this when the user asks 'what happened today', 'show me the logs', or 'daily report'.",
+        "operationId": "getDailyLogs",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "project_id": {
+                    "type": "string",
+                    "description": "The project ID."
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "The date to retrieve logs for."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "List of daily logs"
+          }
+        }
+      }
+    }
+  }
+}

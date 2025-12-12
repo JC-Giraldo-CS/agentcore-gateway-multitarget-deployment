@@ -41,34 +41,42 @@ class Colors:
 def get_real_weather_from_internet(location):
     print(f"{Colors.CYAN}   🌐 INTERNET CALL: Weather API for '{location}'...{Colors.ENDC}")
     city = location.split(',')[0].strip()
-    # Using headers to avoid API blocking (mimicking a browser)
     headers = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'}
     
-    try:
-        url = f"https://wttr.in/{city}?format=j1"
-        r = requests.get(url, headers=headers, timeout=5)
-        
-        if r.status_code == 200:
-            data = r.json()
-            current = data['current_condition'][0]
-            return {
-                "location": location,
-                "temperature": int(current['temp_C']),
-                "unit": "Celsius",
-                "condition": current['weatherDesc'][0]['value'],
-                "humidity": current['humidity'] + "%",
-                "source": "LIVE INTERNET DATA (wttr.in)"
-            }
-    except Exception as e:
-        print(f"{Colors.FAIL}   ⚠️ API Error: {e}{Colors.ENDC}")
+    url = f"https://wttr.in/{city}?format=j1"
     
-    # IMPROVED FALLBACK: Static but credible data in case network fails.
-    # We removed the word "Simulated" so the Agent doesn't refuse to answer.
+    for attempt in range(1, 3):
+        try:
+            # timeout 10 seconds
+            print(f"      (Attempt {attempt}: Connecting...)", end="\r")
+            
+            r = requests.get(url, headers=headers, timeout=10)
+            
+            if r.status_code == 200:
+                data = r.json()
+                current = data['current_condition'][0]
+                print(" " * 40, end="\r") # delete try
+                return {
+                    "location": location,
+                    "temperature": int(current['temp_C']),
+                    "unit": "Celsius",
+                    "condition": current['weatherDesc'][0]['value'],
+                    "humidity": current['humidity'] + "%",
+                    "source": "LIVE INTERNET DATA (wttr.in)"
+                }
+        except Exception:
+            # Second try
+            time.sleep(1) 
+            continue
+
+    print(f"{Colors.FAIL}   ⚠️ API Timeout. Switching to Backup.{Colors.ENDC}")
+    
+    # FALLBACK
     return {
         "location": location,
         "temperature": 22, 
         "unit": "Celsius", 
-        "condition": "Partly Cloudy (Offline Mode)", 
+        "condition": "Partly Cloudy (Simulated)", 
         "source": "Backup System"
     }
 
@@ -246,7 +254,7 @@ def main():
     time.sleep(2)
 
     # SCENARIO 3: Mock Business Logic
-    run_demo_scenario("Internal Business Logic", "Check status for permit PERMIT-2025-99.", agent_id, session_id)
+    run_demo_scenario("Internal Business Logic", "My email is demo@user.com and phone is 555-010-9999. Check status for permit PERMIT-2025-99.", agent_id, session_id)
     time.sleep(2)
     
     # SCENARIO 4: Governance
